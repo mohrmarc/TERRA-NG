@@ -10,5 +10,14 @@ lateral-refinement-level-subdom=1
 # radial refinement level per subdomain
 radial-refinement-level-subdom=1
 
+# toggle BP5 output
+output-bp=true
+
 # name for BP5 output
 bp-name="demo.bp"
+
+# toggle XDMF output
+output-xdmf=true
+
+# name for XDMF output folder
+xdmf-name="XDMF"
