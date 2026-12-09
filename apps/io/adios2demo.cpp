@@ -1,6 +1,8 @@
-
+#ifdef TNG_BUILD_WITH_ADIOS2
 #include <adios2.h>
 #include <adios2/cxx/KokkosView.h>
+#endif
+
 #include <fstream>
 #include <iomanip>
 #include <optional>
@@ -39,7 +41,7 @@ struct steering_params_t
 
 void process_command_line( CLI::App& app, steering_params_t& params, int argc, char** argv )
 {
-    app.set_config( "-i,--config" );
+    app.set_config( "-c,--config" );
 
     app.add_option(
            "--lateral-refinement-level",
@@ -127,6 +129,9 @@ void export_data_as_bp(
     const terra::grid::Grid4DDataScalar< double >& data,
     bool                                           beVerbose = false )
 {
+
+#ifdef TNG_BUILD_WITH_ADIOS2
+
     // setup ADIOS2
     adios2::ADIOS adios( params.adios_config, MPI_COMM_WORLD );
     adios2::IO    io = adios.DeclareIO( "Adios2Writer" );
@@ -188,6 +193,10 @@ void export_data_as_bp(
     }
 
     bp_writer.Close();
+#else
+    Kokkos::abort( "No support for ADIOS2 in this executable. Please set -DTNG_USE_ADIOS2=ON when running cmake." );
+#endif
+
 }
 
 // ========
